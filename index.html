@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lashan Samarasinghe | Full-stack engineer, payments</title>
+<meta name="claude:search" content="A one-page personal portfolio for a full-stack software engineer who builds payment systems. Visitors watch a live card-terminal payment screen, scroll through how one payment travels from tap to ledger, and read experience and shipped projects. Dark green and gold, like a payments product site.">
+<meta name="description" content="Lashan Samarasinghe builds payment systems: card-terminal apps, a serverless AWS gateway and Stripe billing for a platform serving 1M+ members.">
+<meta property="og:title" content="Lashan Samarasinghe | Full-stack engineer, payments">
+<meta property="og:description" content="Card-terminal apps, a serverless AWS gateway and Stripe billing for a platform serving 1M+ members.">
+<meta name="theme-color" content="#0C1311">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C1311; --bg2:#111B18; --panel:#16221E; --line:#24342F;
+  --ink:#ECF1EE; --muted:#93A59E; --gold:#F2B33D; --ok:#3DDC97;
+  --ease:cubic-bezier(.2,.8,.2,1); --enter:cubic-bezier(.22,1,.36,1);
+  --wrap:1200px; --pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#1A1204;padding:10px 16px;border-radius:8px;z-index:50}
+.skip:focus{left:16px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);position:relative;z-index:1}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+
+/* header */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;backdrop-filter:blur(14px);background:rgba(12,19,17,.72);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+.mark i{width:26px;height:18px;border-radius:4px;background:linear-gradient(135deg,#F7CF73,#C98A16);position:relative;display:block}
+.mark i::after{content:"";position:absolute;inset:5px 9px 5px 5px;border:1px solid rgba(26,18,4,.5);border-radius:2px}
+.nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--muted);transition:color .15s var(--ease)}
+.nav ul a:hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s var(--ease),background .15s var(--ease),border-color .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn--gold{background:var(--gold);color:#1A1204}
+.btn--gold:hover{background:#F7C65E}
+.btn--line{border:1px solid var(--line);color:var(--ink)}
+.btn--line:hover{border-color:var(--muted)}
+
+/* sections: one per screen */
+section{position:relative}
+.screen{min-height:100svh;padding:120px 0 96px;display:flex;align-items:flex-start}
+.screen > .wrap{width:100%}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em}
+h2{font-size:clamp(36px,4.6vw,60px);line-height:1.02;max-width:18ch}
+.lead{color:var(--muted);font-size:19px;max-width:52ch;margin:20px 0 0}
+
+/* hero */
+.hero{min-height:100svh;padding:132px 0 64px;display:flex;align-items:center;overflow:hidden}
+#ground{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg));z-index:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,4.7vw,70px);line-height:.98;letter-spacing:-.045em;font-weight:600}
+.hero h1 span{display:block}@media (min-width:961px){.hero h1 span{white-space:nowrap}}
+.hero .lead{margin-top:28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.fact{margin-top:28px;font-size:15px;color:var(--muted)}
+.fact b{color:var(--ink);font-weight:600}
+
+/* entrance */
+.js .rise{opacity:0;transform:translateY(18px)}
+.js.ready .rise{opacity:1;transform:none;transition:opacity .8s var(--enter),transform .9s var(--enter)}
+.js.ready .d1{transition-delay:.08s}.js.ready .d2{transition-delay:.18s}.js.ready .d3{transition-delay:.3s}.js.ready .d4{transition-delay:.42s}.js.ready .d5{transition-delay:.55s}
+
+/* app frame: the agent payment screen */
+.app{background:#0F1916;border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden;font-size:14px}
+.app__bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+.app__bar i{width:10px;height:10px;border-radius:50%;background:#2B3A35;display:block}
+.app__bar span{margin-left:8px}
+.app__body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.app__col{padding:20px}
+.app__col + .app__col{border-left:1px solid var(--line)}
+.lbl{color:var(--muted);font-size:12px;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #22302B}
+.row:last-of-type{border-bottom:0}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-weight:600}
+.total b{font-size:26px;letter-spacing:-.02em}
+.tender{display:flex;gap:6px;margin:10px 0 16px}
+.tender span{flex:1;text-align:center;padding:8px 0;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
+.tender span.on{border-color:var(--gold);color:var(--gold)}
+.term{border:1px solid var(--line);border-radius:14px;padding:16px;background:#0B1210}
+.term__screen{height:96px;border-radius:10px;background:#0A1C15;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-family:'Geist Mono',monospace;color:var(--ok);position:relative;overflow:hidden}
+.term__screen small{color:#5FAF8C;font-size:11px}
+.term__screen .st{font-size:15px;font-weight:500;transition:opacity .25s}
+.term__bar{position:absolute;left:0;bottom:0;height:3px;background:var(--ok);width:0}
+.term__keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.term__keys i{height:16px;border-radius:5px;background:#1B2925;display:block}
+.log{margin-top:14px;font-family:'Geist Mono',monospace;font-size:11.5px;color:var(--muted);line-height:1.8;min-height:64px}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .ok{color:var(--ok)}
+
+/* chapters: pinned walk through one payment */
+#flow{height:300svh;padding:0}
+.pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding-top:68px}
+.pin .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center;width:100%}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:4px}
+.steps li{cursor:pointer;padding:14px 0 14px 20px;border-left:2px solid var(--line);color:var(--muted);transition:color .3s var(--ease),border-color .3s var(--ease)}
+.steps li b{display:block;color:inherit;font-weight:600;font-size:19px;letter-spacing:-.01em}
+.steps li p{margin:4px 0 0;font-size:15px;max-width:44ch;display:none}
+.steps li.on{color:var(--ink);border-left-color:var(--gold)}
+.steps li.on p{display:block;color:var(--muted)}
+.stage{position:relative;height:440px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(600px 300px at 50% 0%,rgba(242,179,61,.08),transparent 70%),var(--bg2);overflow:hidden}
+.node{position:absolute;width:150px;padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:border-color .4s var(--ease),box-shadow .4s var(--ease),opacity .4s;opacity:.45}
+.node b{display:block;font-size:15px;font-weight:600}
+.node small{color:var(--muted);font-size:12px;font-family:'Geist Mono',monospace}
+.node.on{opacity:1;border-color:var(--gold);box-shadow:0 0 0 6px rgba(242,179,61,.08)}
+.node.done{opacity:1}
+.wire{position:absolute;inset:0;width:100%;height:100%}
+.wire path{fill:none;stroke:#2A3B35;stroke-width:2}
+.wire path.lit{stroke:var(--gold);stroke-dasharray:6 8;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold);transform:translate(-50%,-50%);transition:left .6s var(--enter),top .6s var(--enter)}
+
+/* experience */
+.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
+.job{padding:32px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.job .when{color:var(--muted);font-size:14px}
+.job h3{font-size:28px;margin:10px 0 4px}
+.job .role{color:var(--gold);font-size:16px;font-weight:500}
+.job ul{margin:20px 0 0;padding-left:18px;color:#C6D2CD;font-size:16px}
+.job li{margin:6px 0}
+
+
+/* experience: a rising ladder of roles */
+.ladder{list-style:none;margin:40px 0 64px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:end;position:relative}
+.ladder::before{content:"";position:absolute;left:0;right:0;bottom:-28px;height:2px;background:linear-gradient(90deg,var(--line),var(--gold))}
+.ladder li{position:relative;margin-bottom:calc(var(--i) * 56px)}
+.ladder .yr{position:absolute;left:0;bottom:calc(-62px - var(--i) * 56px);font:500 14px 'Geist Mono',monospace;color:var(--muted)}
+.ladder li::after{content:"";position:absolute;left:0;bottom:calc(-34px - var(--i) * 56px);width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.ladder li.now::after{background:var(--gold);box-shadow:0 0 0 6px rgba(242,179,61,.15)}
+.rung{padding:24px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);transition:transform .2s var(--ease),border-color .2s}
+.ladder li:hover .rung{transform:translateY(-4px);border-color:var(--gold)}
+.ladder li.now .rung{border-color:rgba(242,179,61,.55);background:linear-gradient(180deg,rgba(242,179,61,.08),var(--bg2) 60%)}
+.rung h3{font-size:20px;letter-spacing:-.02em;text-wrap:balance}
+.rung .co{margin:4px 0 12px;color:var(--gold);font-size:14px;font-weight:500}
+.rung p{margin:0;font-size:15px;color:#C6D2CD;line-height:1.55}
+.up{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(61,220,151,.12);color:var(--ok);font-size:12px;font-weight:600}
+
+/* projects: big cards with a picture each */
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.proj{display:flex;flex-direction:column;border-radius:24px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;text-decoration:none;transition:transform .2s var(--ease),border-color .2s}
+.proj:hover{transform:translateY(-4px);border-color:var(--gold)}
+.proj--wide{grid-column:1/-1;flex-direction:row}
+.proj--wide{cursor:default}.proj--wide .art{flex:1.3}.proj--wide .proj__txt{flex:1;align-self:center}
+.art{height:300px;background:radial-gradient(400px 220px at 50% 100%,rgba(242,179,61,.12),transparent 70%),#0E1714;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
+.proj--wide .art{height:380px;align-items:center}
+.proj__txt{padding:28px 32px 32px}
+.proj__txt h3{font-size:clamp(26px,2.6vw,36px)}
+.proj__txt p{margin:10px 0 18px;color:var(--muted);max-width:48ch}
+.go{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;font-size:15px}
+.go svg{transition:transform .2s var(--ease)}
+.proj:hover .go svg{transform:translateX(4px)}
+.dash{width:82%;padding:18px;border-radius:16px;background:#0B1210;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.dash__top{display:flex;justify-content:space-between;font-size:14px}
+.dash .live{font-size:12px;color:var(--ok)}
+.dash svg{width:100%;height:120px;margin:12px 0}
+.dash path{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.ln1{stroke:var(--gold);stroke-dasharray:600;stroke-dashoffset:0}
+.ln2{stroke:#3B5A50}
+.proj:hover .ln1{animation:redraw 1.2s var(--enter)}@keyframes redraw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.dash__kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font:500 15px 'Geist Mono',monospace}
+.dash__kpis i{display:block;font:400 12px Geist,sans-serif;color:var(--muted)}
+.phone{width:190px;height:270px;border-radius:30px 30px 0 0;background:#1B2622;padding:10px 10px 0;transform:translateY(24px);transition:transform .3s var(--enter);box-shadow:0 -10px 50px rgba(0,0,0,.5)}
+.proj:hover .phone{transform:translateY(8px)}
+.phone__in{height:100%;border-radius:22px 22px 0 0;background:linear-gradient(160deg,#173A33,#10241F);position:relative;padding:22px 16px;overflow:hidden}
+.phone__in b{font-size:15px}
+.mpin{position:absolute;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);box-shadow:0 0 0 6px rgba(242,179,61,.15)}
+.p1{left:30%;top:42%}.p2{left:64%;top:32%;background:var(--ok)}.p3{left:52%;top:58%}
+.sheet{position:absolute;left:10px;right:10px;bottom:0;height:70px;border-radius:14px 14px 0 0;background:#0C1311;padding:14px}
+.sheet i{display:block;height:8px;border-radius:4px;background:#24342F;margin-bottom:8px}.sheet i+i{width:60%}
+.phone__in--food{background:linear-gradient(160deg,#3A2A12,#1E160B)}
+.dish{margin-top:16px;height:78px;border-radius:14px;background:radial-gradient(circle at 30% 40%,#E9A23B 0 18%,#C2552D 19% 30%,#5C7A3A 31% 45%,#2A1F12 46%)}
+.dish.d2{background:radial-gradient(circle at 70% 50%,#F2D98A 0 20%,#8DB255 21% 36%,#A8452B 37% 48%,#2A1F12 49%)}
+
+.where{display:inline-block;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--gold)}
+.art--pay{gap:28px;align-items:center}
+.mini{width:300px;padding:20px;border-radius:16px;background:#0B1210;border:1px solid var(--line);font-size:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.mini__row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #22302B;color:#C6D2CD}
+.mini b{font-family:'Geist Mono',monospace;font-weight:500}
+.mini__tot{display:flex;justify-content:space-between;margin-top:10px;font-weight:600}.mini__tot b{font-size:22px}
+.mini__btns{display:flex;gap:6px;margin-top:14px}.mini__btns span{flex:1;text-align:center;padding:7px 0;border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--muted)}
+.mini__btns span.on{border-color:var(--gold);color:var(--gold)}
+.truck{width:120px;height:200px;border-radius:22px;background:#1B2622;padding:10px;transform:rotate(6deg);transition:transform .3s var(--enter);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.proj--wide:hover .truck{transform:rotate(0)}
+.truck__scr{height:100%;border-radius:14px;background:#0A1C15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:'Geist Mono',monospace;color:var(--ok)}
+.truck__scr small{font-size:11px;color:#5FAF8C}
+.phone__in--wallet{background:linear-gradient(160deg,#1C2E4A,#101A2B)}
+.coin{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);font:500 13px 'Geist Mono',monospace}
+.coin i{width:46px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+/* statement: words light up with the scroll */
+#statement{height:200svh;padding:0}
+#statement .pin{padding-top:0}
+.say{font-size:clamp(34px,5.2vw,72px);line-height:1.08;letter-spacing:-.04em;font-weight:500;max-width:26ch}
+.say span{color:#33443E;transition:color .25s linear}
+.say span.lit{color:var(--ink)}
+.say span.gold.lit{color:var(--gold)}
+
+/* projects */
+.list{margin-top:48px;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s var(--ease)}
+.item h3{font-size:clamp(24px,2.6vw,34px)}
+.item p{margin:0;color:var(--muted);font-size:16px}
+.item .go{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s var(--ease),border-color .2s,transform .2s var(--ease)}
+.item:hover .go{background:var(--gold);border-color:var(--gold);transform:rotate(-45deg)}
+.item:hover .go svg{stroke:#1A1204}
+.item:hover h3{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.chips span{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:#C6D2CD}
+
+/* close + footer */
+.closing{min-height:100svh;padding:120px 0 40px;display:flex}
+.closing .wrap{display:flex;flex-direction:column;justify-content:space-between;width:100%}
+.big{font-size:clamp(48px,9vw,140px);line-height:.92;letter-spacing:-.055em;font-weight:600;max-width:12ch}
+.closing .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+.tap{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:30}
+.tap i{position:absolute;left:0;top:0;border:2px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:.9;width:120px;height:120px;animation:ring .9s var(--enter) forwards}
+.tap i:nth-child(2){animation-delay:.08s;width:90px;height:90px}
+.tap i:nth-child(3){animation-delay:.16s;width:60px;height:60px}
+.tap b{position:absolute;left:14px;top:-30px;font:500 12px 'Geist Mono',monospace;color:var(--gold);white-space:nowrap;opacity:0;animation:tag .9s var(--enter) forwards}
+@keyframes ring{to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@keyframes tag{20%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-18px)}}
+.app{cursor:pointer}
+.node{cursor:pointer}
+@media (max-width:960px){
+  .hero .wrap,.pin .wrap{grid-template-columns:1fr}
+  .ladder{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.ladder li{margin-bottom:0}.ladder::before,.ladder li::after{display:none}.ladder .yr{position:static;display:block;margin-bottom:8px}
+  .shelf{grid-template-columns:1fr}.art--pay .truck{display:none}.proj--wide{flex-direction:column}.proj--wide .art{height:300px}
+  .stage{height:360px}
+  .nav ul{display:none}
+  .item{grid-template-columns:1fr auto}
+  .item p{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:640px){
+  .ladder{grid-template-columns:1fr}
+  .app__body{grid-template-columns:1fr}
+  .app__col + .app__col{border-left:0;border-top:1px solid var(--line)}
+  .node{width:120px;padding:10px}
+  #flow{height:auto}.pin{position:relative;height:auto;padding:96px 0}
+  .steps li p{display:block}
+  #statement{height:auto}#statement .pin{padding:96px 0}
+  .say span{color:var(--ink)}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .tap{display:none}
+  .js .rise{opacity:1;transform:none}
+  .wire path.lit{animation:none}
+  #ground{display:none}
+  .say span{color:var(--ink)}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top"><i aria-hidden="true"></i>Lashan Samarasinghe</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#flow">How a payment works</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="mailto:LashanSamWork@gmail.com">Email</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="ground" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1><span class="rise d1">I build the systems</span><span class="rise d2">that take payments.</span></h1>
+      <p class="lead rise d3">Full-stack engineer with 8+ years in web, mobile and payments. I build the apps service agents and tow truck drivers use to take card payments, and the AWS and Stripe systems behind them.</p>
+      <div class="ctas rise d4">
+        <a class="btn btn--gold" href="mailto:LashanSamWork@gmail.com">Email me</a>
+        <a class="btn btn--line" href="https://www.linkedin.com/in/lashansam">View LinkedIn</a>
+      </div>
+      <p class="fact rise d5">Stripe billing for a platform serving <b>1M+ members</b>.</p>
+    </div>
+
+    <div class="app rise d3" aria-label="Example of a payment screen like the ones Lashan builds">
+      <div class="app__bar"><i></i><i></i><i></i><span>Take payment</span></div>
+      <div class="app__body">
+        <div class="app__col">
+          <div class="lbl">Order</div>
+          <div class="row"><span>Roadside service</span><span class="mono">$89.00</span></div>
+          <div class="row"><span>Tow, 12 km</span><span class="mono">$64.00</span></div>
+          <div class="row"><span>Tax</span><span class="mono">$7.65</span></div>
+          <div class="total"><span>Total</span><b class="mono">$160.65</b></div>
+          <div class="lbl" style="margin-top:18px">Tender</div>
+          <div class="tender"><span class="on">Card</span><span>Interac</span><span>Saved</span></div>
+        </div>
+        <div class="app__col">
+          <div class="lbl">Card terminal</div>
+          <div class="term">
+            <div class="term__screen"><small>TERMINAL 04</small><span class="st" id="st">Tap, insert or swipe</span><span class="term__bar" id="tbar"></span></div>
+            <div class="term__keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="log" id="log" aria-live="off"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" aria-labelledby="flow-h">
+  <div class="pin">
+    <div class="wrap">
+      <div>
+        <h2 id="flow-h">One payment, start to finish</h2>
+        <ol class="steps" id="steps">
+          <li class="on"><b>Tap</b><p>Service agents and tow truck drivers take card and Interac payments in apps I build with React and React Native.</p></li>
+          <li><b>Gateway</b><p>The payment goes to a gateway I build in TypeScript on AWS. It runs on Lambda and Step Functions, so it only uses servers when a payment comes in.</p></li>
+          <li><b>Stripe</b><p>Stripe charges the card. Fraud rules I added in Stripe Radar stop suspicious payments.</p></li>
+          <li><b>Webhook</b><p>Stripe tells our systems the payment went through. If it sends the same message twice, nothing gets charged or recorded twice.</p></li>
+          <li><b>Ledger</b><p>Refunds and reconciliation checks keep our records matching Stripe. When something goes wrong, I'm on the support rotation that fixes it.</p></li>
+        </ol>
+      </div>
+      <div class="stage" id="stage" aria-hidden="true">
+        <svg class="wire" viewBox="0 0 600 440" preserveAspectRatio="none">
+          <path id="w0" d="M110 90 C 200 90, 220 160, 300 160"/>
+          <path id="w1" d="M300 160 C 380 160, 400 90, 490 90"/>
+          <path id="w2" d="M490 90 C 560 90, 560 300, 470 330"/>
+          <path id="w3" d="M470 330 C 380 360, 220 360, 130 330"/>
+        </svg>
+        <div class="node on" style="left:4%;top:12%"><b>Tap</b><small>card and Interac</small></div>
+        <div class="node" style="left:38%;top:28%"><b>Gateway</b><small>AWS Lambda</small></div>
+        <div class="node" style="left:70%;top:12%"><b>Stripe</b><small>charge, fraud rules</small></div>
+        <div class="node" style="left:66%;top:68%"><b>Webhook</b><small>no duplicates</small></div>
+        <div class="node" style="left:6%;top:68%"><b>Ledger</b><small>refunds, checks</small></div>
+        <span class="dot" id="dot" style="left:18%;top:20%"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="experience" aria-labelledby="xp-h">
+  <div class="wrap">
+    <h2 id="xp-h">From junior developer to payments engineer</h2>
+    <p class="lead">Two companies, four roles, a promotion at each.</p>
+    <ol class="ladder">
+      <li style="--i:0">
+        <span class="yr">2018</span>
+        <div class="rung">
+          <h3>Junior Software Engineer</h3>
+          <p class="co">Appsquire Consulting</p>
+          <p>Built web and mobile features, APIs and databases for clients, and shipped a full-stack app to the App Store and Google Play.</p>
+        </div>
+      </li>
+      <li style="--i:1">
+        <span class="yr">2022</span>
+        <div class="rung">
+          <span class="up">Promoted</span>
+          <h3>Senior Software Engineer</h3>
+          <p class="co">Appsquire Consulting</p>
+          <p>Built a live oil-well monitoring dashboard, designed app architecture and APIs, and mentored junior developers.</p>
+        </div>
+      </li>
+      <li style="--i:2">
+        <span class="yr">2023</span>
+        <div class="rung">
+          <h3>Software Developer II</h3>
+          <p class="co">AMA (Alberta Motor Association)</p>
+          <p>Joined the payments team. Helped move old payments to Stripe with zero downtime and mentored developers on React Native.</p>
+        </div>
+      </li>
+      <li style="--i:3" class="now">
+        <span class="yr">2026</span>
+        <div class="rung">
+          <span class="up">Promoted</span>
+          <h3>Software Developer III</h3>
+          <p class="co">AMA (Alberta Motor Association)</p>
+          <p>Lead the Stripe billing work for 1M+ members, build the payment gateway and apps, and drive the design of payment flows across teams.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="statement" aria-label="Statement">
+  <div class="pin">
+    <div class="wrap">
+      <p class="say" id="say">Nobody notices a payment that works. I build the parts that keep it that way.</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="projects" aria-labelledby="pj-h">
+  <div class="wrap">
+    <h2 id="pj-h">Things I've shipped</h2>
+    <div class="shelf">
+      <div class="proj proj--wide">
+        <div class="art art--pay" aria-hidden="true">
+          <div class="mini">
+            <div class="mini__row"><span>Membership renewal</span><b>$128.00</b></div>
+            <div class="mini__row"><span>Roadside add-on</span><b>$39.00</b></div>
+            <div class="mini__tot"><span>Total</span><b>$167.00</b></div>
+            <div class="mini__btns"><span class="on">Card terminal</span><span>Saved card</span><span>Refund</span></div>
+          </div>
+          <div class="truck"><div class="truck__scr"><small>Interac</small><b>Approved</b></div></div>
+        </div>
+        <div class="proj__txt">
+          <span class="where">At AMA, now</span>
+          <h3>AMA payments platform</h3>
+          <p>The payment system behind AMA's sites and service desks, used by 1M+ members. I build its serverless gateway on AWS, its Stripe billing, the web app service agents use to take payments, and the React Native app tow truck drivers use on the road.</p>
+        </div>
+      </div>
+      <a class="proj" href="https://www.intelligentwellheadsystems.com/">
+        <div class="art art--dash" aria-hidden="true">
+          <div class="dash">
+            <div class="dash__top"><b>Well 14</b><span class="live">Live</span></div>
+            <svg viewBox="0 0 400 120" preserveAspectRatio="none"><path class="ln1" d="M0 80 L40 70 L80 76 L120 52 L160 60 L200 40 L240 48 L280 30 L320 38 L360 22 L400 28"/><path class="ln2" d="M0 100 L40 96 L80 98 L120 88 L160 92 L200 84 L240 86 L280 78 L320 82 L360 74 L400 76"/></svg>
+            <div class="dash__kpis"><span><i>Pressure</i>1,240 psi</span><span><i>Flow</i>312 bbl/d</span><span><i>Temp</i>64 °C</span></div>
+          </div>
+        </div>
+        <div class="proj__txt">
+          <span class="where">At Appsquire</span>
+          <h3>InVision Cloud Analytics</h3>
+          <p>A live dashboard that monitors oil wells for an oil and gas client, built with Laravel, Vue.js and Azure SignalR.</p>
+          <span class="go">Visit the site <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="https://www.boltx.app/">
+        <div class="art" aria-hidden="true">
+          <div class="phone"><div class="phone__in phone__in--wallet">
+            <b>Wallet</b>
+            <div class="coin"><span>BTC</span><i></i></div>
+            <div class="coin"><span>ETH</span><i></i></div>
+            <div class="coin"><span>NFTs</span><i></i></div>
+          </div></div>
+        </div>
+        <div class="proj__txt">
+          <span class="where">Freelance</span>
+          <h3>BoltX</h3>
+          <p>A crypto wallet for sending, receiving and storing Bitcoin, Ethereum and other cryptocurrencies, plus NFTs.</p>
+          <span class="go">Visit the site <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="https://apps.apple.com/us/app/ugeo-discover-local-events/id1544879881">
+        <div class="art" aria-hidden="true">
+          <div class="phone"><div class="phone__in">
+            <b>Nearby tonight</b>
+            <div class="mpin p1"></div><div class="mpin p2"></div><div class="mpin p3"></div>
+            <div class="sheet"><i></i><i></i></div>
+          </div></div>
+        </div>
+        <div class="proj__txt">
+          <span class="where">Freelance</span>
+          <h3>uGeo</h3>
+          <p>An app for finding events and people nearby. I built it on my own as a freelancer, and it's on the App Store.</p>
+          <span class="go">View on the App Store <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="https://apps.apple.com/us/app/cocina-squat-fit/id1560587735">
+        <div class="art" aria-hidden="true">
+          <div class="phone"><div class="phone__in phone__in--food">
+            <b>Today's recipes</b>
+            <div class="dish"></div><div class="dish d2"></div>
+          </div></div>
+        </div>
+        <div class="proj__txt">
+          <span class="where">Freelance</span>
+          <h3>Cocina Squat Fit</h3>
+          <p>A recipe app I built on my own for a fitness influencer. It's on the App Store.</p>
+          <span class="go">View on the App Store <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+    <div class="chips" aria-label="Tools">
+      <span>TypeScript</span><span>React</span><span>React Native</span><span>Node.js</span><span>AWS Lambda</span><span>Step Functions</span><span>DynamoDB</span><span>Stripe</span><span>GraphQL</span><span>Vue.js</span><span>Laravel</span><span>Playwright</span><span>Datadog</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="closing" aria-labelledby="close-h">
+  <div class="wrap">
+    <div>
+      <p id="close-h" class="big">Let's talk payments.</p>
+      <div class="ctas">
+        <a class="btn btn--gold" href="mailto:LashanSamWork@gmail.com">Email me</a>
+        <a class="btn btn--line" href="https://www.linkedin.com/in/lashansam">View LinkedIn</a>
+      </div>
+    </div>
+    <div class="foot">
+      <span>Lashan Samarasinghe, Edmonton · LashanSamWork@gmail.com</span>
+      <span>BSc Computer Science, Cum laude, Algoma University</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');var mx=innerWidth*.75,my=innerHeight*.4,kick=0;
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('ready')})});
+
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>20)},{passive:true});
+
+  /* hero terminal loop: one payment, about 3.6 s, then rests between rounds */
+  var st=document.getElementById('st'),bar=document.getElementById('tbar'),log=document.getElementById('log');
+  var lines=[['POST /payments','',''],['idempotency key ok','',''],['stripe: payment_intent.succeeded','ok'],['webhook 200, ledger updated','ok']];
+  var states=['Tap, insert or swipe','Reading card','Processing','Approved'];
+  function round(){
+    log.innerHTML='';bar.style.transition='none';bar.style.width='0';
+    states.forEach(function(s,i){setTimeout(function(){
+      st.textContent=s; if(i===3){st.style.color='#3DDC97'}else{st.style.color=''}
+      if(i===1){void bar.offsetWidth;bar.style.transition='width 1.6s cubic-bezier(.65,0,.35,1)';bar.style.width='100%'}
+      if(i>0){var l=lines[i-1];var el=document.createElement('div');el.textContent='› '+l[0];if(l[1])el.className='ok';log.appendChild(el)}
+      if(i===3){var el2=document.createElement('div');el2.textContent='› '+lines[3][0];el2.className='ok';setTimeout(function(){log.appendChild(el2)},300)}
+    },i*900)});
+  }
+  if(reduce){st.textContent='Approved';st.style.color='#3DDC97';lines.forEach(function(l){var e=document.createElement('div');e.textContent='› '+l[0];if(l[1])e.className='ok';log.appendChild(e)})}
+  var busy=false,iv;
+  function pay(){if(busy)return;busy=true;round();setTimeout(function(){busy=false},3800)}
+  if(!reduce){pay();var rounds=1;iv=setInterval(function(){pay();if(++rounds>=3)clearInterval(iv)},5200)}
+  document.querySelector('.app').addEventListener('click',function(){clearInterval(iv);pay()});
+
+  /* tap anywhere: a contactless wave answers the click */
+  var amounts=['$12.40','$89.00','$64.00','$160.65','$7.65','$45.00','$230.10'],n=0;
+  addEventListener('pointerdown',function(e){
+    if(reduce||e.target.closest('a,button,input'))return;
+    var t=document.createElement('div');t.className='tap';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';
+    t.innerHTML='<i></i><i></i><i></i><b>'+(n%4===3?'approved':'tap '+amounts[n%amounts.length])+'</b>';n++;
+    document.body.appendChild(t);setTimeout(function(){t.remove()},1100);
+    mx=e.clientX;my=e.clientY;kick=1;
+  });
+
+  /* pinned chapters: the scroll walks one payment through five steps */
+  var flow=document.getElementById('flow'),items=[].slice.call(document.querySelectorAll('#steps li')),
+      nodes=[].slice.call(document.querySelectorAll('.node')),wires=[0,1,2,3].map(function(i){return document.getElementById('w'+i)}),dot=document.getElementById('dot');
+  var spots=[[18,20],[50,36],[82,20],[78,76],[20,76]];
+  var cur=-1;
+  function setStep(n){
+    if(n===cur)return;cur=n;
+    items.forEach(function(li,i){li.classList.toggle('on',i===n)});
+    nodes.forEach(function(nd,i){nd.classList.toggle('on',i===n);nd.classList.toggle('done',i<n)});
+    wires.forEach(function(w,i){w.classList.toggle('lit',i<n)});
+    dot.style.left=spots[n][0]+'%';dot.style.top=spots[n][1]+'%';
+  }
+  setStep(0);
+  nodes.concat(items).forEach(function(nd,j){var i=j%5;nd.addEventListener('click',function(){
+    if(innerWidth<=640){setStep(i);return}
+    var r=flow.getBoundingClientRect(),top=scrollY+r.top,tot=r.height-innerHeight;
+    scrollTo({top:top+tot*(i+.5)/5,behavior:reduce?'auto':'smooth'})})});
+  /* statement: words light up as the section scrolls */
+  var say=document.getElementById('say');
+  var words=say.textContent.split(' ');say.innerHTML=words.map(function(w){return '<span'+(/works\.|way\./.test(w)?' class="gold"':'')+'>'+w+'</span> '}).join('');
+  var spans=[].slice.call(say.querySelectorAll('span')),stmt=document.getElementById('statement');
+  function prog(el){var r=el.getBoundingClientRect();var tot=r.height-innerHeight;return tot>0?Math.min(1,Math.max(0,-r.top/tot)):1}
+  function onScroll(){
+    if(innerWidth<=640)return;
+    var p=prog(flow);setStep(Math.min(4,Math.floor(p*5)));
+    var q=prog(stmt);var k=Math.round(q*1.15*spans.length);spans.forEach(function(s,i){s.classList.toggle('lit',i<k)});
+  }
+  if(!reduce){addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  else{spans.forEach(function(s){s.classList.add('lit')})}
+
+  /* hero ground: slow flowing contour lines, one WebGL context, paused off screen */
+  var cv=document.getElementById('ground');if(reduce||!cv)return;
+  var gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:false});if(!gl)return;
+  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var fs='precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;'+
+   'float n(vec2 p){return sin(p.x*1.3+t*.15)*.5+sin(p.y*1.7-t*.12)*.5+sin((p.x+p.y)*.9+t*.08)*.6+sin(length(p-vec2(2.,1.))*2.2-t*.2)*.4;}'+
+   'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*3.;vec2 mp=m*vec2(r.x/r.y,1.)*3.;float d=length(p-mp);float v=n(p)+.9*exp(-d*d*1.2)+k*.6*sin(d*8.-k*10.)*exp(-d*.8);float l=abs(fract(v*3.)-.5);float w=fwidth(v*3.);'+
+   'float line=1.-smoothstep(0.,w*1.5,l);float fade=max(smoothstep(.0,.55,uv.x)*smoothstep(0.,.5,uv.y),.7*exp(-d*d*.6));'+
+   'vec3 c=mix(vec3(.15,.25,.22),vec3(.95,.70,.24),smoothstep(.6,1.,uv.x)*smoothstep(.3,1.,uv.y));gl_FragColor=vec4(c,line*.85*fade);}';
+  if(!gl.getExtension('OES_standard_derivatives')){return}
+  fs='#extension GL_OES_standard_derivatives : enable\n'+fs;
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m'),uk=gl.getUniformLocation(pr,'k');var sx=.75,sy=.6;
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  function size(){var dpr=Math.min(devicePixelRatio||1,1.5);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;gl.viewport(0,0,cv.width,cv.height)}
+  size();addEventListener('resize',size);
+  var visible=true;new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(cv);
+  var t0=performance.now();
+  (function frame(now){if(visible&&!document.hidden){gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,(now-t0)/1000);var rc=cv.getBoundingClientRect();var tx=(mx-rc.left)/rc.width,ty=1-(my-rc.top)/rc.height;sx+=(tx-sx)*.06;sy+=(ty-sy)*.06;gl.uniform2f(um,sx,sy);kick*=.96;gl.uniform1f(uk,kick);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}requestAnimationFrame(frame)})(t0);
+})();
+</script>
+</body>
+</html>
