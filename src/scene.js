@@ -2,6 +2,7 @@
 // Views draw only while something in them moves, so a resting page costs nothing.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {arcade} from './arcade.js';
 
 const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +39,7 @@ function start() {
     let busy = false;
     for (const v of views) {
       if (!v.seen) continue;
-      const moving = v.update(dt) && !still;
+      const moving = v.update(dt) && (!still || v.live);
       if (moving || v.dirty) { paint(v); v.dirty = false; }
       busy = busy || moving;
     }
@@ -132,6 +133,8 @@ function start() {
     }
     return g;
   }
+
+  arcade({view, wake, mat, mesh, box, cyl, tex, sans, C, still});
 
   /* ================= hero: terminal, receipt, card ================= */
   (function hero() {

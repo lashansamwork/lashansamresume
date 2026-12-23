@@ -127,6 +127,72 @@ h1{font-size:clamp(42px,6.4vw,94px);line-height:1}
 .hit:focus-visible{outline-offset:-6px}
 #gl-hero{position:absolute;top:0;left:-90px;width:calc(100% + 290px);height:100%;pointer-events:none}
 
+/* the maze game: needs WebGL, so it stays hidden without it */
+.play,.play-link{display:none}
+.gl .play{display:block}.gl .play-link{display:list-item}
+.play{--lit:#4FE0A2;padding:clamp(72px,7vw,104px) 0 clamp(72px,7vw,104px);border-top:1px solid var(--line);scroll-margin-top:calc(-1*clamp(56px,5.6vw,88px))}
+.play__head{display:grid;gap:20px;margin-bottom:32px}
+.play__head a{color:var(--ink);text-underline-offset:4px}
+.arcade{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.cab{display:flex;flex-direction:column;min-width:0;background:#0A120F}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.hud dl{display:flex;gap:28px}
+.hud dl div{display:flex;align-items:baseline;gap:9px}
+.hud dt{color:var(--muted);font-size:15px}
+.hud dd{font:600 22px/1 var(--mono);font-variant-numeric:tabular-nums}
+.lives{display:flex;gap:5px}
+.lives i{flex:none;width:20px;height:15px;border-radius:4px;background:var(--gold)}
+.lives i.gone{background:#2A3C35}
+.hud__btns{display:flex;gap:8px}
+.hud button{min-height:44px;padding:0 14px;border:1px solid #4A6158;border-radius:9px;background:none;font-weight:550;font-size:15px;cursor:pointer;white-space:nowrap}
+.hud button:hover{border-color:var(--ink)}
+.hud button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.play:not(.playing) #g-pause{visibility:hidden}
+.screen{position:relative;height:min(700px,calc(100svh - 170px));min-height:460px;user-select:none;-webkit-user-select:none;outline-offset:-4px}
+.screen:focus{outline:none}
+.playing .screen{touch-action:none}
+#gl-maze{position:absolute;inset:0;width:100%;height:100%}
+.g-over{position:absolute;inset:0;display:grid;place-items:safe center;padding:16px;background:rgba(8,14,12,.62)}
+.g-over[hidden]{display:none}
+.g-over.first{background:rgba(8,14,12,.4)}
+.g-over.brief{background:rgba(8,14,12,.45);pointer-events:none}
+.g-card{display:grid;gap:14px;justify-items:start;width:min(430px,100%);max-height:100%;overflow:auto;padding:28px;border-radius:16px;background:#0F1A16;border:1px solid var(--line)}
+.g-card h3{font-size:30px;line-height:1.1}
+.g-card p{color:var(--muted);line-height:1.5}
+.g-card .co{color:var(--ink);font-weight:600;margin-top:-8px}
+.g-yr{font:600 44px/1 var(--mono);color:var(--lit)}
+.brief .g-card{border-color:var(--lit)}
+.g-how{display:grid;gap:10px;color:var(--muted);line-height:1.45}
+.g-how b{display:block;color:var(--ink);font-weight:650}
+.g-card .btn{min-width:150px}
+.g-slip{justify-self:stretch;padding:20px;border-radius:4px;background:#F6F8F5;color:#15201B;font:500 15px/1.5 var(--mono)}
+.g-slip>b{display:block;font:700 22px/1.2 Archivo,sans-serif;margin-bottom:10px}
+.g-slip dl{display:grid;gap:4px;border-top:1.5px dashed #8B9A92;padding-top:10px}
+.g-slip dl div{display:flex;justify-content:space-between}
+.g-slip dd{font-weight:600}
+.g-toast{position:absolute;left:50%;top:16px;display:grid;justify-items:center;padding:9px 20px;border-radius:12px;background:#F6F8F5;color:#10201A;transform:translate(-50%,-90px);opacity:0;transition:transform .28s var(--ease),opacity .2s;pointer-events:none;white-space:nowrap}
+.g-toast.on{transform:translate(-50%,0);opacity:1}
+.g-toast span{font-size:14px;line-height:1.3;color:#46574F}
+.g-toast b{font-size:22px;line-height:1.2}
+.pad{display:none}
+.file{border-left:1px solid var(--line);padding:22px 24px 24px;display:flex;flex-direction:column}
+.file__lv{font-weight:650;color:var(--lit)}
+.file ol{margin-top:14px}
+.file ol li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);transition:opacity .3s}
+.file .yr{font:500 15px/1.55 var(--mono);color:var(--muted)}
+.file li b{display:block;font-weight:650;line-height:1.35}
+.file .co{font-size:15px;color:var(--muted)}
+.file li p{margin-top:6px;font-size:15px;line-height:1.45;color:var(--muted)}
+.file .cur .yr,.file .cur b{color:var(--lit)}
+.file .todo b{color:var(--muted)}
+.file__sk{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.file__sk h3{font-size:17px}
+.file__sk span{font:600 15px var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips.none{display:none}
+.chips li{padding:4px 10px;border-radius:7px;background:var(--gold);color:#1A1204;font-size:14px;font-weight:600;line-height:1.4}
+.chips .extra{background:#6FB7FF;color:#071A2B}
+
 /* simulator */
 .sim,.day,.work{scroll-margin-top:calc(-1*clamp(56px,5.6vw,88px))}
 .sim{padding:clamp(72px,7vw,104px) 0 clamp(88px,10vw,144px);border-top:1px solid var(--line)}
@@ -242,7 +308,9 @@ a.tile:hover .go{text-decoration-thickness:2px}
 .foot a{text-underline-offset:4px}
 
 @media (max-width:1100px){
-  .bench{grid-template-columns:1fr}
+  .bench,.arcade{grid-template-columns:1fr}
+  .file{border-left:0;border-top:1px solid var(--line)}
+  .file ol{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
   .books{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
   .parts,.tiles{grid-template-columns:1fr 1fr}
   .rig{margin-left:-185px}
@@ -264,10 +332,24 @@ a.tile:hover .go{text-decoration-thickness:2px}
   #gl-hero{left:calc(var(--pad)*-1);width:calc(100% + var(--pad)*2)}
   .gl .hit{inset:0}
   .day__head{margin-bottom:48px}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 20px 18px;touch-action:none;user-select:none;-webkit-user-select:none}
+  .pad button{height:54px;display:grid;place-items:center;border:1px solid #4A6158;border-radius:12px;background:var(--panel);touch-action:none}
+  .pad button:active{background:var(--gold);color:#1A1204}
+  .p-up{grid-column:2}.p-left{grid-column:1}.p-down{grid-column:2;grid-row:2}.p-right{grid-column:3;grid-row:2}
 }
+@media (pointer:coarse) and (min-width:821px) and (min-height:600px){.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 20px}.pad button{height:56px;display:grid;place-items:center;border:1px solid #4A6158;border-radius:12px;background:var(--panel)}}
 @media (min-width:821px) and (max-height:860px){.rig{bottom:-140px}}
 @media (max-height:700px) and (min-width:821px){.hero{min-height:470px}h1{font-size:clamp(34px,8.5vh,56px)}.now{margin-top:18px;font-size:17px}.hero .lead{font-size:16px;margin:6px 0 20px}.rig{bottom:-240px}.card{display:none}}
+@media (max-height:520px) and (min-width:641px){.hud{padding:4px 16px}.screen{min-height:0;height:calc(100svh - 146px)}.play:not(.playing) .screen{min-height:400px}.pad{display:none}}
+@media (max-width:360px){.hud dl div:nth-child(2){display:none!important}.lives{gap:3px}.lives i{width:14px;height:11px}.hud button{padding:0 9px}}
 @media (max-width:640px){
+  .arcade{margin:0 calc(var(--pad)*-1);border-radius:0;border-width:1px 0}
+  .hud{padding:8px 14px;gap:8px}.hud dl{gap:14px}.hud dl div{display:grid;gap:4px}.hud dt{font-size:13px;line-height:1}.hud dd{font-size:18px;min-width:3ch}.hud button{padding:0 11px;font-size:14px}
+  .screen{height:auto;min-height:0;aspect-ratio:1/1.06;max-height:calc(100svh - 270px);width:100%}
+  .play:not(.playing) .screen{min-height:404px}
+  .g-over{padding:10px}.g-card{padding:18px;gap:10px}.g-card h3{font-size:24px}.g-yr{font-size:32px}.g-how{gap:6px;font-size:15px}.g-how b{display:inline}.g-slip{padding:12px 14px;font-size:14px;line-height:1.35}.g-slip>b{font-size:18px;margin-bottom:6px}.g-card .ctas{gap:8px;width:100%}.g-card .ctas .btn{width:auto;flex:1;min-width:0;padding:0 12px;min-height:48px}
+  .g-toast{top:8px;padding:6px 16px}.g-toast b{font-size:18px}
+  .file ol{grid-template-columns:1fr}.file{padding:20px var(--pad)}
   .hero .btn,.close .btn,.day__head .btn{width:100%}
   .rig{left:50%;margin-left:-155px}
   .picks{display:grid;grid-template-columns:1fr 1fr}
@@ -299,6 +381,7 @@ a.tile:hover .go{text-decoration-thickness:2px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .g-toast{transform:translate(-50%,0)}
   .js .receipt{transform:none}
 }
 /* printing gives a plain one-page resume */
@@ -306,7 +389,7 @@ a.tile:hover .go{text-decoration-thickness:2px}
   @page{margin:11mm 14mm}
   body{background:#fff;color:#000;font-size:9.5pt;line-height:1.35}
   p,dd,dt,small,time{line-height:1.35!important}
-  .nav,.stage,.three,.bizcard,.ctas,.picks,.bench,.sim__head,.art,.go,.close,.day__head,.skip{display:none!important}
+  .nav,.stage,.play,.three,.bizcard,.ctas,.picks,.bench,.sim__head,.art,.go,.close,.day__head,.skip{display:none!important}
   .print-only{display:block}
   *{letter-spacing:0!important;position:static!important}
   .now{display:none}
@@ -340,6 +423,7 @@ a.tile:hover .go{text-decoration-thickness:2px}
     <a class="mark" href="#top"><i aria-hidden="true"></i>Lashan Samarasinghe</a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
     <nav aria-label="Main" id="links"><ul>
+      <li class="play-link"><a href="#play">Play</a></li>
       <li><a href="#break">Break a payment</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -391,11 +475,45 @@ a.tile:hover .go{text-decoration-thickness:2px}
   </div>
 </section>
 
+<section class="play" id="play" aria-labelledby="play-h">
+  <div class="wrap">
+    <div class="play__head">
+      <h2 id="play-h">Play my résumé</h2>
+      <p class="lead">Four levels, one for each job I've had. Collect the skills and stay away from the bugs. It takes about three minutes, or you can <a href="#experience">read it instead</a>.</p>
+    </div>
+    <div class="arcade">
+      <div class="cab" id="g-cab">
+        <div class="hud">
+          <dl>
+            <div><dt>Score</dt><dd id="g-score">0</dd></div>
+            <div><dt>Best</dt><dd id="g-best">0</dd></div>
+            <div><dt>Lives</dt><dd class="lives" id="g-lives" role="img" aria-label="3 lives"></dd></div>
+          </dl>
+          <div class="hud__btns"><button type="button" id="g-pause">Pause</button><button type="button" id="g-sound" aria-pressed="false">Sound off</button></div>
+        </div>
+        <div class="screen" id="g-screen" tabindex="-1" role="application" aria-label="Maze game. Steer with the arrow keys.">
+          <canvas class="three" id="gl-maze" aria-hidden="true"></canvas>
+          <div class="g-toast" id="g-toast" aria-hidden="true"></div>
+          <div class="g-over" id="g-over"></div>
+        </div>
+        <div class="pad"><button type="button" class="p-up" data-dir="up" aria-label="Up"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button type="button" class="p-left" data-dir="left" aria-label="Left"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="p-right" data-dir="right" aria-label="Right"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="p-down" data-dir="down" aria-label="Down"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+        <p class="sr" id="g-live" role="status"></p>
+      </div>
+      <div class="file">
+        <p class="file__lv" id="g-level">Four jobs, four levels</p>
+        <ol id="g-file"></ol>
+        <div class="file__sk"><h3>Skills found</h3><span id="g-count">0 of 16</span></div>
+        <ul class="chips none" id="g-skills"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sim" id="break" aria-labelledby="break-h">
   <div class="wrap">
     <div class="sim__head">
       <h2 id="break-h">Try to break a payment</h2>
-      <p class="lead">Pick what goes wrong. A simplified payment gateway runs it in your browser, with no real cards or money.</p>
+      <p class="lead">Payments fail in messy ways. Pick a problem and watch how the system avoids charging the customer twice. This is a simplified demo, with no real cards or money.</p>
     </div>
     <div class="picks" id="picks" role="group" aria-label="What happens to the payment">
       <button type="button" data-run="timeout" aria-pressed="true">Stripe times out</button>
